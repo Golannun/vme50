@@ -20,22 +20,32 @@ const INK_PRESSED := Color(0.43, 0.22, 0.075, 0.90)
 const SETTINGS_PATH := "user://settings.cfg"
 const DISPLAY_MODES := ["windowed", "borderless", "fullscreen"]
 const WINDOW_SIZES := [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
-const OPTION_TEXTS := ["Start Game", "Continue", "Settings", "Exit"]
+const OPTION_TEXTS := ["Start Game", "Continue Game", "Chapters", "Settings", "Exit"]
+const CHAPTER_TEXTS := ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4"]
+const OPTION_HEIGHT := 66.0
+const CHAPTER_OPTION_HEIGHT := 42.0
+const CHAPTER_FONT_SIZE := 28
+const MENU_SEPARATION := 10
+const CHAPTER_SEPARATION := 4
 const CLICK_REPEAT_GUARD_MSEC := 75
 
 var _background: ColorRect
 var _menu: VBoxContainer
+var _chapter_list: VBoxContainer
 var _credits: TextureButton
 var _cover_font: Font
 var _option_buttons: Array[Button] = []
+var _chapter_buttons: Array[Button] = []
 var _click_players: Array[AudioStreamPlayer] = []
 var _button_tweens: Dictionary = {}
+var _menu_layout_tween: Tween
 var _next_click_player := 0
 var _last_click_msec := -1000
 var _click_count := 0
 var _sound_started_count := 0
 var _last_clicked := ""
 var _is_quitting := false
+var _chapters_expanded := false
 
 # State exposed to the ported PaintedMenu / SettingsView helpers.
 var canvas: Control
@@ -73,6 +83,7 @@ func _ready() -> void:
 	_build_menu()
 	_build_credits()
 	_play_intro()
+	resized.connect(_on_root_resized)
 
 	if not _option_buttons.is_empty():
 		_option_buttons[0].call_deferred("grab_focus")
@@ -101,33 +112,22 @@ func _build_menu() -> void:
 	_menu.anchor_bottom = 0.0
 	_menu.offset_left = -342.0
 	_menu.offset_right = -44.0
-	_menu.offset_top = 342.0
-	_menu.offset_bottom = 666.0
-	_menu.add_theme_constant_override("separation", 12)
+	_menu.add_theme_constant_override("separation", MENU_SEPARATION)
 	add_child(_menu)
 
-	for index in OPTION_TEXTS.size():
-		var source_text: String = OPTION_TEXTS[index]
-		var button := Button.new()
-		button.name = source_text.replace(" ", "")
-		button.text = tr(source_text)
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.custom_minimum_size = Vector2(0.0, 72.0)
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.focus_mode = Control.FOCUS_ALL
-		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		button.set_meta("source_text", source_text)
-		button.set_meta("navigation_enabled", source_text in ["Settings", "Exit"])
-		_style_option(button)
+	for source_text in OPTION_TEXTS:
+		var button := _create_option_button(
+			source_text,
+			OPTION_HEIGHT,
+			42,
+			24.0,
+			8.0,
+			source_text in ["Chapters", "Settings", "Exit"]
+		)
 		_menu.add_child(button)
 		_option_buttons.append(button)
-
-		button.resized.connect(_update_button_pivot.bind(button))
-		button.mouse_entered.connect(_on_option_hover_changed.bind(button, true))
-		button.mouse_exited.connect(_on_option_hover_changed.bind(button, false))
-		button.focus_entered.connect(_on_option_focus_changed.bind(button, true))
-		button.focus_exited.connect(_on_option_focus_changed.bind(button, false))
-		button.pressed.connect(_on_option_pressed.bind(button))
+		if source_text == "Chapters":
+			_build_chapter_list()
 
 	_update_button_pivot(_option_buttons[0])
 	_update_button_pivot(_option_buttons[-1])
@@ -135,11 +135,70 @@ func _build_menu() -> void:
 	_option_buttons[0].focus_previous = NodePath("../../Credits")
 	_option_buttons[-1].focus_neighbor_bottom = NodePath("../../Credits")
 	_option_buttons[-1].focus_next = NodePath("../../Credits")
+	_update_menu_focus_neighbors()
+	_layout_menu(false)
 
 
-func _style_option(button: Button) -> void:
+func _build_chapter_list() -> void:
+	_chapter_list = VBoxContainer.new()
+	_chapter_list.name = "ChapterList"
+	_chapter_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_chapter_list.add_theme_constant_override("separation", CHAPTER_SEPARATION)
+	_chapter_list.visible = false
+	_menu.add_child(_chapter_list)
+
+	for source_text in CHAPTER_TEXTS:
+		var button := _create_option_button(
+			source_text,
+			CHAPTER_OPTION_HEIGHT,
+			CHAPTER_FONT_SIZE,
+			52.0,
+			4.0,
+			false
+		)
+		_chapter_list.add_child(button)
+		_chapter_buttons.append(button)
+
+	_chapter_buttons[0].focus_neighbor_top = NodePath("../../Chapters")
+	_chapter_buttons[-1].focus_neighbor_bottom = NodePath("../../Settings")
+
+
+func _create_option_button(
+	source_text: String,
+	minimum_height: float,
+	font_size: int,
+	left_indent: float,
+	vertical_padding: float,
+	navigation_enabled: bool
+) -> Button:
+	var button := Button.new()
+	button.name = source_text.replace(" ", "")
+	button.text = tr(source_text)
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.custom_minimum_size = Vector2(0.0, minimum_height)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.set_meta("source_text", source_text)
+	button.set_meta("navigation_enabled", navigation_enabled)
+	_style_option(button, font_size, left_indent, vertical_padding)
+	button.resized.connect(_update_button_pivot.bind(button))
+	button.mouse_entered.connect(_on_option_hover_changed.bind(button, true))
+	button.mouse_exited.connect(_on_option_hover_changed.bind(button, false))
+	button.focus_entered.connect(_on_option_focus_changed.bind(button, true))
+	button.focus_exited.connect(_on_option_focus_changed.bind(button, false))
+	button.pressed.connect(_on_option_pressed.bind(button))
+	return button
+
+
+func _style_option(
+	button: Button,
+	font_size: int = 42,
+	left_indent: float = 24.0,
+	vertical_padding: float = 8.0
+) -> void:
 	button.add_theme_font_override("font", _cover_font)
-	button.add_theme_font_size_override("font_size", 42)
+	button.add_theme_font_size_override("font_size", font_size)
 	button.add_theme_color_override("font_color", CREAM)
 	button.add_theme_color_override("font_focus_color", OCHRE_FOCUS)
 	button.add_theme_color_override("font_hover_color", CREAM_HOVER)
@@ -147,15 +206,22 @@ func _style_option(button: Button) -> void:
 	button.add_theme_color_override("font_hover_pressed_color", OCHRE_PRESSED)
 	button.add_theme_color_override("font_disabled_color", Color("999b77"))
 	for state in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus", &"disabled"]:
-		button.add_theme_stylebox_override(String(state), _option_stylebox(state))
+		button.add_theme_stylebox_override(
+			String(state),
+			_option_stylebox(state, left_indent, vertical_padding)
+		)
 
 
-func _option_stylebox(state: StringName) -> StyleBoxFlat:
+func _option_stylebox(
+	state: StringName,
+	left_indent: float = 24.0,
+	vertical_padding: float = 8.0
+) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
-	box.content_margin_left = 24.0
+	box.content_margin_left = left_indent
 	box.content_margin_right = 18.0
-	box.content_margin_top = 8.0
-	box.content_margin_bottom = 8.0
+	box.content_margin_top = vertical_padding
+	box.content_margin_bottom = vertical_padding
 	box.border_width_left = 4
 	box.border_width_bottom = 1
 	box.corner_radius_top_left = 5
@@ -180,8 +246,8 @@ func _option_stylebox(state: StringName) -> StyleBoxFlat:
 		&"pressed", &"hover_pressed":
 			box.bg_color = INK_PRESSED
 			box.border_color = OCHRE_PRESSED
-			box.content_margin_top = 10.0
-			box.content_margin_bottom = 6.0
+			box.content_margin_top = vertical_padding + 2.0
+			box.content_margin_bottom = maxf(0.0, vertical_padding - 2.0)
 			box.shadow_color = Color(0.0, 0.0, 0.0, 0.18)
 			box.shadow_size = 4
 			box.shadow_offset = Vector2(0.0, 2.0)
@@ -192,6 +258,55 @@ func _option_stylebox(state: StringName) -> StyleBoxFlat:
 			box.bg_color = Color(0.06, 0.075, 0.025, 0.04)
 			box.border_color = Color(0.86, 0.82, 0.50, 0.12)
 	return box
+
+
+func _on_root_resized() -> void:
+	if is_instance_valid(_menu):
+		_layout_menu(false)
+
+
+func _layout_menu(animated: bool) -> void:
+	var top_level_count := OPTION_TEXTS.size()
+	var outer_gaps := top_level_count - 1 + (1 if _chapters_expanded else 0)
+	var content_height := float(top_level_count) * OPTION_HEIGHT + float(outer_gaps) * float(MENU_SEPARATION)
+	if _chapters_expanded:
+		var chapter_count := CHAPTER_TEXTS.size()
+		content_height += float(chapter_count) * CHAPTER_OPTION_HEIGHT
+		content_height += float(chapter_count - 1) * float(CHAPTER_SEPARATION)
+
+	var target_top := maxf(24.0, round((get_viewport_rect().size.y - content_height) * 0.5))
+	var target_bottom := target_top + content_height
+	if _menu_layout_tween != null and _menu_layout_tween.is_valid():
+		_menu_layout_tween.kill()
+	if not animated or not is_inside_tree():
+		_menu.offset_top = target_top
+		_menu.offset_bottom = target_bottom
+		_menu_layout_tween = null
+		return
+
+	_menu_layout_tween = create_tween()
+	_menu_layout_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_menu_layout_tween.set_parallel(true)
+	_menu_layout_tween.tween_property(_menu, "offset_top", target_top, 0.18)
+	_menu_layout_tween.tween_property(_menu, "offset_bottom", target_bottom, 0.18)
+
+
+func _update_menu_focus_neighbors() -> void:
+	var chapters_button := _menu.get_node("Chapters") as Button
+	var settings_button := _menu.get_node("Settings") as Button
+	if _chapters_expanded:
+		chapters_button.focus_neighbor_bottom = NodePath("../ChapterList/Chapter1")
+		settings_button.focus_neighbor_top = NodePath("../ChapterList/Chapter4")
+	else:
+		chapters_button.focus_neighbor_bottom = NodePath("../Settings")
+		settings_button.focus_neighbor_top = NodePath("../Chapters")
+
+
+func _set_chapters_expanded(expanded: bool, animated: bool = true) -> void:
+	_chapters_expanded = expanded
+	_chapter_list.visible = expanded
+	_update_menu_focus_neighbors()
+	_layout_menu(animated)
 
 
 func _build_credits() -> void:
@@ -210,7 +325,7 @@ func _build_credits() -> void:
 	_credits.focus_mode = Control.FOCUS_ALL
 	_credits.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_credits.focus_neighbor_top = NodePath("../Menu/Exit")
-	_credits.focus_next = NodePath("../Menu/NewGame")
+	_credits.focus_next = NodePath("../Menu/StartGame")
 	_credits.focus_previous = NodePath("../Menu/Exit")
 	_credits.set_meta("navigation_enabled", false)
 	_credits.modulate = Color(1.0, 1.0, 1.0, 0.0)
@@ -470,13 +585,19 @@ func _set_language(code: String) -> void:
 func _refresh_title_ui() -> void:
 	_cover_font = Localizer.cover_option_font()
 	for button in _option_buttons:
-		button.text = tr(str(button.get_meta("source_text", "")))
-		button.add_theme_font_override("font", _cover_font)
+		_refresh_option_button(button)
+	for button in _chapter_buttons:
+		_refresh_option_button(button)
 	var caption := _credits.get_node("Caption") as Label
 	var caption_source := str(caption.get_meta("source_text", "Credits"))
 	caption.text = tr(caption_source)
 	caption.add_theme_font_override("font", _cover_font)
 	_credits.accessibility_name = tr("Credits")
+
+
+func _refresh_option_button(button: Button) -> void:
+	button.text = tr(str(button.get_meta("source_text", "")))
+	button.add_theme_font_override("font", _cover_font)
 
 
 func _play_intro() -> void:
@@ -547,6 +668,8 @@ func _on_option_pressed(button: Button) -> void:
 	_play_click()
 	_bounce_button(button)
 	match button.name:
+		&"Chapters":
+			_set_chapters_expanded(not _chapters_expanded)
 		&"Settings":
 			_settings("title")
 		&"Exit":
@@ -598,23 +721,30 @@ func _play_click() -> void:
 	_sound_started_count += 1
 
 
+func _button_ui_state(button: Button) -> Dictionary:
+	return {
+		"name": str(button.name),
+		"text": button.text,
+		"disabled": button.disabled,
+		"visible": button.is_visible_in_tree(),
+		"focused": button.has_focus(),
+		"navigation_enabled": bool(button.get_meta("navigation_enabled", false)),
+		"rect": [
+			button.global_position.x,
+			button.global_position.y,
+			button.size.x,
+			button.size.y,
+		],
+	}
+
+
 func get_ui_state() -> Dictionary:
 	var buttons: Array[Dictionary] = []
 	for button in _option_buttons:
-		buttons.append({
-			"name": str(button.name),
-			"text": button.text,
-			"disabled": button.disabled,
-			"visible": button.is_visible_in_tree(),
-			"focused": button.has_focus(),
-			"navigation_enabled": bool(button.get_meta("navigation_enabled", false)),
-			"rect": [
-				button.global_position.x,
-				button.global_position.y,
-				button.size.x,
-				button.size.y,
-			],
-		})
+		buttons.append(_button_ui_state(button))
+	var chapter_buttons: Array[Dictionary] = []
+	for button in _chapter_buttons:
+		chapter_buttons.append(_button_ui_state(button))
 
 	var active_audio_players := 0
 	for player in _click_players:
@@ -642,6 +772,8 @@ func get_ui_state() -> Dictionary:
 		],
 		"credits_caption_visible": _credits.get_node("Caption").visible,
 		"buttons": buttons,
+		"chapter_buttons": chapter_buttons,
+		"chapters_expanded": _chapters_expanded,
 		"navigation_enabled": true,
 		"current_menu": current_menu,
 		"overlay_active": is_instance_valid(overlay) and overlay.visible,
