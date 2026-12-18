@@ -1,6 +1,8 @@
 extends RefCounted
 class_name OasisLocalization
 
+const FONT_PATH := "res://assets/fonts/FZQingKBYSJW-R.TTF"
+
 static var initialized := false
 static var fonts: Dictionary = {}
 
@@ -29,51 +31,28 @@ static func set_language(locale: String) -> void:
 	TranslationServer.set_locale("zh_CN" if locale.begins_with("zh") else "en")
 
 
-static func _font(filename: String) -> Font:
-	if not fonts.has(filename):
-		fonts[filename] = load("res://assets/fonts/" + filename)
-		if filename == "Xiaolai-Regular.ttf":
-			fonts[filename].fallbacks = [_font("SourceHanSansSC-Regular.otf")]
-	return fonts[filename]
+static func _font() -> Font:
+	if not fonts.has("default"):
+		fonts["default"] = load(FONT_PATH)
+	return fonts["default"]
 
 
 static func body_font() -> Font:
-	if is_chinese():
-		return _font("Xiaolai-Regular.ttf")
-	var font := _weighted("Nunito.ttf", 500.0)
-	font.fallbacks = [_font("Xiaolai-Regular.ttf")]
-	return font
+	return _font()
 
 
 static func title_font() -> Font:
-	if is_chinese():
-		return _font("Xiaolai-Regular.ttf")
-	var font := _weighted("Fredoka.ttf", 600.0)
-	font.fallbacks = [_font("Xiaolai-Regular.ttf")]
-	return font
+	return _emboldened("title", 0.35)
 
 
 static func cover_option_font() -> Font:
-	if not is_chinese():
-		return _weighted("Fredoka.ttf", 700.0)
-	if not fonts.has("cover_zh"):
-		var ink := FontVariation.new()
-		ink.base_font = _font("Xiaolai-Regular.ttf")
-		ink.variation_embolden = 0.65
-		ink.fallbacks = [_font("SourceHanSansSC-Regular.otf")]
-		fonts["cover_zh"] = ink
-	return fonts["cover_zh"]
+	return _emboldened("cover", 0.65)
 
 
-static func _weighted(filename: String, weight: float) -> FontVariation:
-	var key := filename + str(weight)
+static func _emboldened(key: String, amount: float) -> FontVariation:
 	if not fonts.has(key):
 		var font := FontVariation.new()
-		font.base_font = _font(filename)
-		var server := TextServerManager.get_primary_interface()
-		font.variation_opentype = {
-			server.name_to_tag("wght"): weight,
-			server.name_to_tag("wdth"): 100.0,
-		}
+		font.base_font = _font()
+		font.variation_embolden = amount
 		fonts[key] = font
 	return fonts[key]

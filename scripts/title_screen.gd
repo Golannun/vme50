@@ -1,13 +1,12 @@
 extends Control
 
-const BACKGROUND: Texture2D = preload("res://assets/art/cover/background.png")
-const TITLE_LOGO: Texture2D = preload("res://assets/art/cover/title.png")
 const CLICK_SOUND: AudioStream = preload("res://assets/audio/ui_click.wav")
 const CREDITS_ICON_SCRIPT: Script = preload("res://scripts/credits_icon.gd")
 const Localizer := preload("res://scripts/localization.gd")
 const PaintedMenu := preload("res://scripts/painted_menu.gd")
 const SettingsView := preload("res://scripts/settings_view.gd")
 
+const BACKDROP := Color("262e09")
 const CREAM := Color("eee9b1")
 const CREAM_HOVER := Color("ffc68a")
 const OCHRE_FOCUS := Color("ffad69")
@@ -24,8 +23,7 @@ const WINDOW_SIZES := [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 
 const OPTION_TEXTS := ["Start Game", "Continue", "Settings", "Exit"]
 const CLICK_REPEAT_GUARD_MSEC := 75
 
-var _background: TextureRect
-var _logo: TextureRect
+var _background: ColorRect
 var _menu: VBoxContainer
 var _credits: TextureButton
 var _cover_font: Font
@@ -34,7 +32,6 @@ var _click_players: Array[AudioStreamPlayer] = []
 var _button_tweens: Dictionary = {}
 var _next_click_player := 0
 var _last_click_msec := -1000
-var _ambient_time := 0.0
 var _click_count := 0
 var _sound_started_count := 0
 var _last_clicked := ""
@@ -54,7 +51,7 @@ var settings_data := {
 	"display_mode": "windowed",
 	"resolution": 0,
 	"mute": false,
-	"language": "en",
+	"language": "zh_CN",
 }
 
 
@@ -65,7 +62,7 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	canvas = self
 	Localizer.initialize()
-	Localizer.set_language("en")
+	Localizer.set_language(str(settings_data.language))
 	_setup_inputs()
 	theme = _build_theme()
 	_build_audio()
@@ -73,7 +70,6 @@ func _ready() -> void:
 	_cover_font = Localizer.cover_option_font()
 
 	_build_background()
-	_build_title()
 	_build_menu()
 	_build_credits()
 	_play_intro()
@@ -82,86 +78,18 @@ func _ready() -> void:
 		_option_buttons[0].call_deferred("grab_focus")
 
 
-func _process(delta: float) -> void:
-	_ambient_time += delta
-	if is_instance_valid(_logo):
-		var breath := sin(_ambient_time * 0.55)
-		_logo.pivot_offset = _logo.size * 0.5
-		_logo.rotation = deg_to_rad(breath * 0.28)
-		_logo.scale = Vector2.ONE * (1.0 + breath * 0.004)
-
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
 		_quit_game()
 
 
 func _build_background() -> void:
-	_background = TextureRect.new()
+	_background = ColorRect.new()
 	_background.name = "Background"
-	_background.texture = BACKGROUND
-	_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_background.color = BACKDROP
 	_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_background)
 	_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	# A restrained edge shade keeps the large, bare menu typography legible
-	# without covering the supplied illustration with a panel.
-	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.46, 1.0])
-	gradient.colors = PackedColorArray([
-		Color(0.035, 0.048, 0.012, 0.0),
-		Color(0.035, 0.048, 0.012, 0.0),
-		Color(0.035, 0.048, 0.012, 0.16),
-	])
-	var gradient_texture := GradientTexture2D.new()
-	gradient_texture.gradient = gradient
-	gradient_texture.width = 256
-	gradient_texture.height = 8
-	gradient_texture.fill = GradientTexture2D.FILL_LINEAR
-	gradient_texture.fill_from = Vector2(0.0, 0.5)
-	gradient_texture.fill_to = Vector2(1.0, 0.5)
-
-	var edge_shade := TextureRect.new()
-	edge_shade.name = "EdgeShade"
-	edge_shade.texture = gradient_texture
-	edge_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	edge_shade.stretch_mode = TextureRect.STRETCH_SCALE
-	edge_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(edge_shade)
-	edge_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-
-func _build_title() -> void:
-	var title_layer := Control.new()
-	title_layer.name = "TitleLayer"
-	title_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(title_layer)
-	title_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	_logo = TextureRect.new()
-	_logo.name = "TitleLogo"
-	_logo.texture = TITLE_LOGO
-	_logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_logo.anchor_left = 1.0
-	_logo.anchor_right = 1.0
-	_logo.anchor_top = 0.0
-	_logo.anchor_bottom = 0.0
-	_logo.offset_left = -704.0
-	_logo.offset_right = -67.0
-	_logo.offset_top = 8.0
-	_logo.offset_bottom = 301.0
-	_logo.modulate = Color(1.0, 1.0, 1.0, 0.0)
-	title_layer.add_child(_logo)
-	_logo.resized.connect(_update_logo_pivot)
-	_update_logo_pivot()
-
-
-func _update_logo_pivot() -> void:
-	_logo.pivot_offset = _logo.size * 0.5
 
 
 func _build_menu() -> void:
@@ -418,7 +346,7 @@ func _pause() -> void:
 
 
 func _controls(origin: String = "pause") -> void:
-	var box: VBoxContainer = PaintedMenu.reading_column(self, "Controls", "controls", "操作说明")
+	var box: VBoxContainer = PaintedMenu.reading_column(self, "Controls", "controls")
 	overlay.set_meta("controls_origin", origin)
 	_add_wrapped(
 		box,
@@ -552,10 +480,6 @@ func _refresh_title_ui() -> void:
 
 
 func _play_intro() -> void:
-	var logo_tween := create_tween()
-	logo_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	logo_tween.tween_property(_logo, "modulate:a", 1.0, 0.70)
-
 	for index in _option_buttons.size():
 		var button := _option_buttons[index]
 		button.modulate.a = 0.0
@@ -700,14 +624,10 @@ func get_ui_state() -> Dictionary:
 	return {
 		"scene": get_tree().current_scene.scene_file_path if get_tree().current_scene != null else "",
 		"scene_instance_id": get_tree().current_scene.get_instance_id() if get_tree().current_scene != null else 0,
-		"background": _background.texture.resource_path,
-		"logo": _logo.texture.resource_path,
-		"logo_rect": [
-			_logo.global_position.x,
-			_logo.global_position.y,
-			_logo.size.x,
-			_logo.size.y,
-		],
+		"background": "",
+		"background_color": "#" + _background.color.to_html(false),
+		"logo": "",
+		"logo_rect": [],
 		"menu_rect": [
 			_menu.global_position.x,
 			_menu.global_position.y,

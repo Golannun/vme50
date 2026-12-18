@@ -2,7 +2,7 @@ extends RefCounted
 
 const PaintedMenu := preload("res://scripts/painted_menu.gd")
 const ART := "res://assets/art/settings/"
-const LETTERING: Font = preload("res://assets/fonts/Xiaolai-Regular.ttf")
+const LETTERING: Font = preload("res://assets/fonts/FZQingKBYSJW-R.TTF")
 
 
 static func apply_lettering(page: Control) -> void:
@@ -58,7 +58,7 @@ static func choice(
 
 
 static func build(app: Node, origin: String) -> void:
-	var controls := PaintedMenu.reading_column(app, "Game Settings", "settings", "设置")
+	var controls := PaintedMenu.reading_column(app, "Game Settings", "settings")
 	controls.alignment = BoxContainer.ALIGNMENT_CENTER
 	controls.add_theme_constant_override("separation", 14)
 

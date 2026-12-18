@@ -1,9 +1,15 @@
 extends RefCounted
 
-const ART := "res://assets/art/handdrawn_menu/"
 const CANVAS := Vector2(1920, 1080)
 const INK := Color("974a29")
-const HANDWRITING: Font = preload("res://assets/fonts/Xiaolai-Regular.ttf")
+const PAPER := Color("f0f1d7")
+const CARD := Color("f8f6df")
+const CARD_BORDER := Color("c7cb9d")
+const HANDWRITING: Font = preload("res://assets/fonts/FZQingKBYSJW-R.TTF")
+const HEADING_SIZE := Vector2(760, 162)
+const PANEL_SIZE := Vector2(1040, 747)
+const HEADING_GAP := 18.0
+const HEADING_INSET := 30.0
 
 
 static func place(control: Control, area: Rect2) -> void:
@@ -17,61 +23,48 @@ static func place(control: Control, area: Rect2) -> void:
 	control.offset_bottom = 0
 
 
-static func picture(parent: Control, id: String, art: String, area: Rect2 = Rect2(0, 0, 1920, 1080)) -> TextureRect:
-	var image := TextureRect.new()
-	image.name = id
-	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	image.stretch_mode = TextureRect.STRETCH_SCALE
-	image.texture = load(ART + art + ".png")
-	parent.add_child(image)
-	place(image, area)
-	return image
-
-
 static func page(app: Node, id: String, _state: Dictionary) -> Control:
 	app._clear_overlay()
 	app.current_menu = id
-	var sheet := Control.new()
+	var sheet := ColorRect.new()
 	sheet.name = "PaintedMenu"
+	sheet.color = PAPER
+	sheet.mouse_filter = Control.MOUSE_FILTER_STOP
 	sheet.theme = app.theme
 	app.canvas.add_child(sheet)
 	sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	app.overlay = sheet
-	if id == "pause" and not app.Localizer.is_chinese():
-		picture(sheet, "OriginalComposition", "效果图")
-	else:
-		picture(sheet, "PaintedPaper", "底图")
-		picture(sheet, "PaintedHand", "手")
 	return sheet
 
 
-static func heading(app: Node, sheet: Control, caption: String, art: String) -> void:
-	if art == "设置" and not app.Localizer.is_chinese():
-		picture(sheet, "OriginalSettingsHeading", art, Rect2(135, 50, 367, 159))
-		return
-	var start := 135
-	if art == "操作说明":
-		picture(sheet, "HelpSymbol", art, Rect2(125, 86, 90, 79))
-		start = 252
+static func heading(app: Node, sheet: Control, caption: String) -> void:
 	var title: Label = app._label(caption, 56, INK)
 	title.add_theme_font_override("font", HANDWRITING)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	sheet.add_child(title)
-	place(title, Rect2(start, 40, 760, 162))
+	var top := (CANVAS.y - (HEADING_SIZE.y + HEADING_GAP + PANEL_SIZE.y)) * 0.5
+	var left := (CANVAS.x - PANEL_SIZE.x) * 0.5 + HEADING_INSET
+	place(title, Rect2(left, top, HEADING_SIZE.x, HEADING_SIZE.y))
 
 
-static func reading_column(app: Node, title: String, id: String, art: String) -> VBoxContainer:
+static func reading_column(app: Node, title: String, id: String) -> VBoxContainer:
 	var sheet := page(app, id, {})
-	heading(app, sheet, title, art)
+	heading(app, sheet, title)
 	var panel := PanelContainer.new()
 	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color("f1f0d9f5")
+	paper.bg_color = CARD
+	paper.border_color = CARD_BORDER
+	paper.set_border_width_all(1)
 	paper.set_corner_radius_all(12)
 	paper.set_content_margin_all(22)
+	paper.shadow_color = Color(0.15, 0.18, 0.07, 0.12)
+	paper.shadow_size = 12
+	paper.shadow_offset = Vector2(0, 6)
 	panel.add_theme_stylebox_override("panel", paper)
 	sheet.add_child(panel)
-	place(panel, Rect2(105, 220, 1040, 747))
+	var top := (CANVAS.y - (HEADING_SIZE.y + HEADING_GAP + PANEL_SIZE.y)) * 0.5 + HEADING_SIZE.y + HEADING_GAP
+	var left := (CANVAS.x - PANEL_SIZE.x) * 0.5
+	place(panel, Rect2(left, top, PANEL_SIZE.x, PANEL_SIZE.y))
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 9)
 	panel.add_child(box)
