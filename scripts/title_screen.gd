@@ -154,7 +154,7 @@ func _build_chapter_list() -> void:
 			CHAPTER_FONT_SIZE,
 			52.0,
 			4.0,
-			false
+			source_text == "Chapter 3"
 		)
 		_chapter_list.add_child(button)
 		_chapter_buttons.append(button)
@@ -670,10 +670,16 @@ func _on_option_pressed(button: Button) -> void:
 	match button.name:
 		&"Chapters":
 			_set_chapters_expanded(not _chapters_expanded)
+		&"Chapter3":
+			_open_act3()
 		&"Settings":
 			_settings("title")
 		&"Exit":
 			_quit_game()
+
+
+func _open_act3() -> void:
+	get_tree().change_scene_to_file("res://scenes/act3_rule.tscn")
 
 
 func _on_credits_pressed() -> void:

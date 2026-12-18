@@ -1,0 +1,203 @@
+{
+  "chapter": "第三幕 · 治世",
+  "period": "正德十一年至十三年（1516—1518）· 南赣",
+  "arrival": {
+    "title": "一 · 山间迎候",
+    "background": "res://assets/art/act3/village_welcome.png",
+    "lines": [
+      {
+        "speaker": "旁白",
+        "text": "宫墙的长廊在身后退去。转过山坳，锣鼓声忽然迎面而来。"
+      },
+      {
+        "speaker": "旁白",
+        "text": "正德十一年至十三年间，南赣。你以巡抚之身，走进一座刚刚安定下来的山村。"
+      },
+      {
+        "speaker": "地方官吏",
+        "text": "抚台大人，十家牌法一行，盗息民安。各村感念新政，今日自发相迎。"
+      },
+      {
+        "speaker": "村民",
+        "text": "大人！自牌法立后，夜里敢开门睡，赶集也不怕失东西了！"
+      },
+      {
+        "speaker": "乡老",
+        "text": "村口那块功德碑，是乡亲们凑钱立的。大人的名字，我们记着呢。"
+      },
+      {
+        "speaker": "王阳明",
+        "text": "碑不必立。你们能把日子过稳，比碑上的字更要紧。"
+      },
+      {
+        "speaker": "王阳明（心语）",
+        "tone": "inner",
+        "text": "百姓脸上的安稳不是假的。若能使一方免于兵祸与流离，这一路风尘，便值得。"
+      },
+      {
+        "speaker": "旁白",
+        "text": "村民们笑着让开道路。村庄干净、热闹，一切都像治世应有的样子。"
+      }
+    ],
+    "finish_label": "沿村道入村 ▸"
+  },
+  "lane": {
+    "title": "二 · 牌前问法",
+    "background": "res://assets/art/act3/village_lane.png",
+    "intro": [
+      {
+        "speaker": "旁白",
+        "text": "午后的阳光落在青石路上。家家门前都挂着新制的十家木牌。"
+      },
+      {
+        "speaker": "王阳明（心语）",
+        "tone": "inner",
+        "text": "牌册记清人丁，邻里彼此照应，奸盗便无处藏身。看似琐细，却是安定一方的根基。"
+      }
+    ],
+    "intro_finish_label": "查看门前木牌 ▸",
+    "explore_hint": "逐一查看三户门前的十家木牌，再听村中老人说话。",
+    "plaques": [
+      {
+        "id": "chen",
+        "button": "陈宅木牌",
+        "title": "陈宅门前木牌",
+        "subtitle": "十家牌 · 第三牌",
+        "body": "[color=#7c5a35]户　主[/color]　陈守田\n[color=#7c5a35]男　丁[/color]　三口　　[color=#7c5a35]女　口[/color]　二口\n[color=#7c5a35]长　子[/color]　陈阿牛\n[color=#7c5a35]旁　注[/color]　陈阿牛[color=#9b5a2f]外出未归[/color]\n[color=#7c5a35]合　计[/color]　仍作五口"
+      },
+      {
+        "id": "zhou",
+        "button": "周宅木牌",
+        "title": "周宅门前木牌",
+        "subtitle": "十家牌 · 第三牌",
+        "body": "[color=#7c5a35]户　主[/color]　周有福\n[color=#7c5a35]男　丁[/color]　二口　　[color=#7c5a35]女　口[/color]　二口\n[color=#7c5a35]互　保[/color]　陈、周、林、吴、黄……\n[color=#7c5a35]具　保[/color]　陈守田　周有福　林满仓\n[color=#7c5a35]代　领[/color]　周有福"
+      },
+      {
+        "id": "lin",
+        "button": "林宅木牌",
+        "title": "林宅门前木牌",
+        "subtitle": "十家牌 · 第七牌",
+        "body": "[color=#7c5a35]户　主[/color]　林满仓\n[color=#7c5a35]男　丁[/color]　二口　　[color=#7c5a35]女　口[/color]　三口\n[color=#7c5a35]长　女[/color]　林阿秀[color=#9b5a2f]已嫁邻村[/color]\n[color=#7c5a35]旁　注[/color]　[color=#9b5a2f]原籍尚未销名[/color]\n[color=#7c5a35]合　计[/color]　仍计五口"
+      }
+    ],
+    "after_inspect": [
+      {
+        "speaker": "旁白",
+        "text": "你刚收起木牌，一位老农从人群中走出。他先向你深深一揖。"
+      },
+      {
+        "speaker": "老农",
+        "text": "大人说十家相保，互相照应。可若一家有事，十家皆不得安，这又是何理？"
+      },
+      {
+        "speaker": "王阳明",
+        "text": "此法本为息争止乱，若使百姓因之相疑，便失了设法之初意。"
+      },
+      {
+        "speaker": "老农",
+        "text": "那么，大人所定之法，难道也会有错？"
+      },
+      {
+        "speaker": "旁白",
+        "text": "王阳明沉默。"
+      },
+      {
+        "speaker": "王阳明（心语）",
+        "tone": "inner",
+        "text": "老人家问的不是法条，是法条落在人身上的分量。若真有一户因牌册受了屈，便该把那一处补正。"
+      },
+      {
+        "speaker": "老农",
+        "text": "小人不懂大道理。只盼若有人被册子写错了，大人能替他把名字写回来。"
+      },
+      {
+        "speaker": "地方官吏",
+        "text": "大人，三县的牌册已经送到官署，今夜还须批阅。"
+      },
+      {
+        "speaker": "旁白",
+        "text": "暮色渐深。你随灯影回到官署，桌上只余公文。"
+      }
+    ],
+    "finish_label": "回官署批牍 ▸"
+  },
+  "desk": {
+    "title": "三 · 灯下阅牍",
+    "background": "res://assets/art/act3/desk_documents.png",
+    "hand": "res://assets/art/act3/hand_brush.png",
+    "intro": [
+      {
+        "speaker": "旁白",
+        "text": "夜。案上只有灯、纸册，和你握笔的手。"
+      },
+      {
+        "speaker": "王阳明（心语）",
+        "tone": "inner",
+        "text": "十家牌册，一县安危所系。逐条核过，若有错漏，今晚便一并改正。"
+      }
+    ],
+    "intro_finish_label": "提笔阅牍 ▸",
+    "documents": [
+      {
+        "title": "十家牌册 · 第三牌",
+        "subtitle": "陈宅",
+        "body": "[color=#8f261f][b]朱笔校记[/b][/color]\n\n[color=#5a4630]户　主[/color]　陈守田\n[color=#5a4630]男　丁[/color]　三口　　[color=#5a4630]女　口[/color]　二口\n[color=#5a4630]长　子[/color]　[color=#a12722]陈阿牛　外出未归[/color]\n[color=#5a4630]合　计[/color]　[color=#a12722]仍作五口[/color]\n\n[color=#a12722]朱批：人既注“未归”，口数缘何未减？[/color]",
+        "next_label": "翻看林宅木牌 ▸"
+      },
+      {
+        "title": "十家牌册 · 第七牌",
+        "subtitle": "林宅",
+        "body": "[color=#8f261f][b]朱笔校记[/b][/color]\n\n[color=#5a4630]户　主[/color]　林满仓\n[color=#5a4630]男　丁[/color]　二口　　[color=#5a4630]女　口[/color]　三口\n[color=#5a4630]长　女[/color]　[color=#a12722]林阿秀　已嫁邻村[/color]\n[color=#5a4630]旁　注[/color]　[color=#a12722]原籍仍计口征役[/color]\n\n[color=#a12722]朱批：人已出嫁，册中仍在。是旧例未改，还是牌长漏销？[/color]",
+        "next_label": "翻看十家互保结状 ▸"
+      },
+      {
+        "title": "十家互保结状",
+        "subtitle": "第三牌 · 具保画押",
+        "body": "[color=#8f261f][b]朱笔校记[/b][/color]\n\n[color=#5a4630]具保十户[/color]　陈、周、林、吴、黄……\n[color=#5a4630]户主画押[/color]　陈守田　周有福　林满仓\n[color=#5a4630]保人画押[/color]　[color=#a12722]陈阿牛[/color]\n\n[color=#a12722]朱批：陈宅牌注“外出未归”，此处却有“陈阿牛”画押。[/color]\n[color=#a12722]一人之身，岂能既在册外，又在保中？[/color]"
+      }
+    ],
+    "final_prompt": "纸上的墨迹停在这一行：陈阿牛，究竟在册外，还是在保中？\n你回到此刻，会怎样落下这一笔？",
+    "choices": [
+      {
+        "id": "seek",
+        "label": "甲 · 先寻陈阿牛",
+        "text": "生死未明，不可再以虚名责其十家。"
+      },
+      {
+        "id": "enforce",
+        "label": "乙 · 照册催办",
+        "text": "十家相保，不可因一户之疑而废。"
+      }
+    ]
+  },
+  "ink": {
+    "title": "四 · 墨不由己",
+    "choice_prefix": "你方才选择",
+    "result_prefix": "可笔没有停在你选的那一行。它写下的，仍是记忆里的旧墨：",
+    "fixed_text": "着里长即日访查陈阿牛下落。未得实据之前，牌册仍照原载，十家保结不得擅除。",
+    "result_hint": "先查实，再处置。不能因一纸之疑，废一县之法；也不能因法已成，不问眼前之人。",
+    "finish_label": "看着墨迹干去 ▸",
+    "reflection": [
+      {
+        "speaker": "旁白",
+        "text": "你明明握着这只手曾握过的笔，却没能让它停在你选的那一行。"
+      },
+      {
+        "speaker": "王阳明（记忆中的心语）",
+        "tone": "inner",
+        "text": "先查实，再处置。不能因一纸之疑，废一县之法；也不能因法已成，不问眼前之人。"
+      },
+      {
+        "speaker": "旁白",
+        "text": "这一刻你才明白：你回到的不是可以改写过去的时辰。你只是站在后来者的位置，重新看见当年的自己如何落笔。"
+      },
+      {
+        "speaker": "旁白",
+        "text": "治世的功业是真的。被册页归类的具体的人，也是真的。你当年看见了前者；如今，才看见后者。"
+      }
+    ],
+    "theme_title": "第一层思想转变",
+    "theme_statement": "治理成功，不等于每一个具体的人都得到了公正。",
+    "historical_note": "史实框架：正德十一年至十三年（1516—1518），王阳明巡抚南赣，推行十家牌法、乡约与地方教化。本幕的村名、人物、牌册、文书与具体对白为叙事虚构。"
+  }
+}
