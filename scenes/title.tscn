@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://blq4gm5kqg7hp"]
+
+[ext_resource type="Script" uid="uid://yg54d8q3odax" path="res://scripts/title_screen.gd" id="1_4ignj"]
+
+[node name="TitleScreen" type="Control" unique_id=1208925367]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4ignj")

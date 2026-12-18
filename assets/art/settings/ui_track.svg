@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generator: visioncortex VTracer 0.6.4 -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="600" height="16">
+<path d="M0,0 L584,0 L584,1 L587,1 L587,2 L589,2 L589,3 L590,3 L590,5 L591,5 L591,11 L590,11 L590,13 L589,13 L589,14 L587,14 L587,15 L584,15 L584,16 L0,16 L0,15 L-3,15 L-3,14 L-5,14 L-5,13 L-6,13 L-6,11 L-7,11 L-7,5 L-6,5 L-6,3 L-5,3 L-5,2 L-3,2 L-3,1 L0,1 Z " fill="#253C43" transform="translate(8,0)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z M591,0 L592,0 L592,1 L591,1 Z M-3,3 L-2,3 L-2,4 L-3,4 Z M-3,10 L-2,10 L-2,11 L-3,11 Z " fill="#243B42" opacity="0.99607843" transform="translate(4,1)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z M-1,1 L0,1 L0,2 L-1,2 Z " fill="#253C43" transform="translate(3,2)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.9529412" transform="translate(7,15)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B41" opacity="0.74509805" transform="translate(2,13)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.9529412" transform="translate(599,7)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.95686275" transform="translate(0,7)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B41" opacity="0.74509805" transform="translate(597,2)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.95686275" transform="translate(7,0)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243C42" opacity="0.16470589" transform="translate(595,15)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233A41" opacity="0.56078434" transform="translate(5,15)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243C42" opacity="0.16470589" transform="translate(599,11)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#22393F" opacity="0.17254902" transform="translate(0,11)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233A41" opacity="0.56078434" transform="translate(599,5)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.57254905" transform="translate(0,5)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243A43" opacity="0.59607846" transform="translate(1,3)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243A43" opacity="0.59607846" transform="translate(3,1)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#22393F" opacity="0.17254902" transform="translate(595,0)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.57254905" transform="translate(5,0)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B42" opacity="0.5568628" transform="translate(594,15)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243A42" opacity="0.83137256" transform="translate(593,15)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.9529412" transform="translate(592,15)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B43" opacity="0.8352941" transform="translate(6,15)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#22393F" opacity="0.17254902" transform="translate(4,15)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243C42" opacity="0.023529412" transform="translate(597,14)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.5686275" transform="translate(596,14)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.99215686" transform="translate(595,14)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.99215686" transform="translate(4,14)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243A41" opacity="0.5803922" transform="translate(3,14)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B41" opacity="0.02745098" transform="translate(2,14)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.023529412" transform="translate(598,13)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243C42" opacity="0.73333335" transform="translate(597,13)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B42" opacity="0.02745098" transform="translate(1,13)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.5686275" transform="translate(598,12)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B42" opacity="0.58431375" transform="translate(1,12)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.99215686" transform="translate(598,11)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B42" opacity="0.5568628" transform="translate(599,10)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.5686275" transform="translate(0,10)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243A42" opacity="0.83137256" transform="translate(599,9)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.8392157" transform="translate(0,9)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.9529412" transform="translate(599,8)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.95686275" transform="translate(0,8)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B43" opacity="0.8352941" transform="translate(599,6)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.84313726" transform="translate(0,6)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#22393F" opacity="0.17254902" transform="translate(599,4)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.99215686" transform="translate(598,4)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#213C42" opacity="0.18039216" transform="translate(0,4)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243A41" opacity="0.5803922" transform="translate(598,3)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B41" opacity="0.02745098" transform="translate(598,2)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B42" opacity="0.7529412" transform="translate(2,2)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B42" opacity="0.02745098" transform="translate(1,2)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B42" opacity="0.02745098" transform="translate(597,1)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#233B42" opacity="0.58431375" transform="translate(596,1)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243A43" opacity="0.02745098" transform="translate(2,1)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.5686275" transform="translate(594,0)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.8392157" transform="translate(593,0)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.95686275" transform="translate(592,0)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#243B42" opacity="0.84313726" transform="translate(6,0)"/>
+<path d="M0,0 L1,0 L1,1 L0,1 Z " fill="#213C42" opacity="0.18039216" transform="translate(4,0)"/>
+</svg>
